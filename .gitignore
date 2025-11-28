@@ -1,0 +1,22 @@
+# Ignorar el entorno virtual de Python
+venv/
+.venv/
+
+# Ignorar la carpeta de datos en bruto
+data/raw/
+
+# Ignorar el fichero de variables de entorno (API Key)
+.env
+
+# Ignorar caches de Python
+__pycache__/
+*.pyc
+
+# Ignorar checkpoints de Jupyter
+.ipynb_checkpoints/
+
+# Archivos del IDE (PyCharm)
+.idea/
+
+# Archivos de macOS
+.DS_Store

@@ -1,0 +1,4 @@
+﻿id;name;description
+1293;Demanda real;"<p>Es el valor real de la demanda de energía eléctrica medida en tiempo real.</p>
+<p>Los datos representados en este indicador se refieren a datos Peninsulares.</p>
+<p><b>Publicación:</b> cada 5 minutos con la información de los 5 minutos anteriores.</p>"

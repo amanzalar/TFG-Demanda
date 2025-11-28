@@ -1,0 +1,2 @@
+﻿id;name;description
+2081;Generación T.Real consumo bombeo para sistemas no peninsulares;<p>Consumo medido en tiempo real del tipo de producción por bombeo en los sistemas no peninsulares.</p><p><b>Publicación:</b> cada 10 minutos con la información de las tres últimas horas del día D-1 hasta la hora actual del día D.</p>

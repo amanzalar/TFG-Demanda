@@ -1,0 +1,405 @@
+﻿id;name;description
+573;Precio medio de la demanda en los SNP por sistema;<p>Precio medio ponderado de adquisición de energía de los sistemas no peninsulares.</p><p>Este indicador por defecto proporciona el detalle del precio de la demanda en cada uno de los sistemas no peninsulares.</p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+624;Demanda real máximo diario;"<p>Es el m&aacute;ximo valor de la demanda de energ&iacute;a el&eacute;ctrica medida en tiempo real.</p>
+<p>Los datos representados en este indicador se refieren a datos Peninsulares.</p>
+<p><b>Publicaci&oacute;n:</b> diariamente con los datos del d&iacute;a D y actualizaci&oacute;n el d&iacute;a D+1.</p>
+"
+625;Demanda real mínimo diario;"<p>Es el m&iacute;nimo valor de la demanda de energ&iacute;a el&eacute;ctrica medida en tiempo real.</p>
+<p>Los datos representados en este indicador se refieren a datos Peninsulares.</p>
+<p><b>Publicaci&oacute;n:</b> diariamente con los datos del d&iacute;a D y actualizaci&oacute;n el d&iacute;a D+1.</p>
+"
+650;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 1 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 1 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+651;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 2 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 2 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+652;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 3 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 3 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+653;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 4 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 4 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+654;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 5 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 5 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+655;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 6 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 6 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+656;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 7 subir;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 7 a subir.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información de los tres últimos periodos del día D-2.</p>
+657;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 1 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 1 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+658;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 2 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 2 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+659;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 3 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 3 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+660;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 4 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 4 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+661;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 5 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 5 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+662;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 6 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 6 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1.</p>
+663;Energía equilibrio generación-demanda mercado seguridad intradiario sesión 7 bajar;<p>Proceso de solución de restricciones técnicas en el MI o Mercado de Seguridad del Intradiario es realizado por el Operador del sistema consistente en la resolución de las restricciones técnicas identificadas tras las actualizaciones de los programas de energía realizadas en el mercado intradiario mediante la retirada de ofertas casadas en este mercado.</p><p>Este servicio se encuentra regulado en el P.O.-3.2.</p><p>En concreto este indicador se refiere a la energía asignada para equilibrio generación-demanda en el mercado de seguridad del intradiario en la sesión 7 a bajar.</p><p><b>Publicación:</b> diariamente sobre las 19:30 horas con la información del día D-1</p>
+710;Coste unitario soportado por demanda de solución de Restricciones técnicas diario;"<p>Proceso de soluci&oacute;n de restricciones t&eacute;cnicas PBF o Mercado de seguridad del diario es el proceso realizado por el Operador del sistema consistente en la resoluci&oacute;n de las restricciones t&eacute;cnicas identificadas en el Programa Diario Base de Funcionamiento (Fase I) mediante la modificaci&oacute;n de los programas de las Unidades de Programaci&oacute;n y el posterior proceso de reequilibrio generaci&oacute;n-demanda (Fase II).</p>
+
+<p>Este servicio se encuentra regulado en el P.O.-3.2.</p>
+
+<p>En concreto este indicador se refiere al coste unitario soportado por la demanda asociado al proceso de restircciones t&eacute;cnicas del diario.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente sobre las 17:20 horas con la informaci&oacute;n del d&iacute;a D+1.</p>
+"
+713;Coste unitario soportado por la demanda de reserva de regulación secundaria;<p>La regulación secundaria es un servicio complementario de carácter potestativo que tiene por objeto el mantenimiento del equilibrio generación-demanda, corrigiendo los desvíos respecto a los programas de intercambio previstos en la interconexión España-Francia, y las desviaciones de la frecuencia.</p><p>Este servicio es retribuido mediante mecanismos de mercado por dos conceptos: disponibilidad (reservas de regulación) y utilización (energía).</p><p>Los Proveedores de Servicio habilitan sus Unidades de Programación para la prestación del servicio de regulación secundaria y envían sus ofertas de reservas de regulación en cada sentido (subir/bajar). La asignación se realiza a nivel Proveedor de Servicio, por criterios de mínimo coste hasta cubrir los requerimientos del sistema, estableciéndose así un precio marginal de reserva de regulación secundaria en cada sentido.</p><p>Este servicio se encuentra regulado en el P.O.-7.2.</p><p>En concreto este indicador se refiere a al coste unitario soportado por la demanda de reserva de regulación secundaria.</p><p><b>Publicación:</b> diariamente a partir de las 19:30 horas con la información del día D+1, y cualquier día para días pasados según el calendario de liquidaciones.</p>
+725;Coste unitario soportado por la demanda del proceso de solución de Restricciones Técnicas de Seguridad en Tiempo Real;"<p>El proceso de soluci&oacute;n de restricciones t&eacute;cnicas en Tiempo Real es realizado por el Operador del sistema que consiste en la resoluci&oacute;n de las restricciones t&eacute;cnicas identificadas durante la operaci&oacute;n en tiempo real mediante la modificaci&oacute;n de los programas de las Unidades de Programaci&oacute;n.</p>
+
+<p>Este servicio se encuentra regulado en el P.O.-3.2.</p>
+
+<p>En concreto este indicador se refiere al coste unitario soportado por la demanda asociado al proceso de restricciones en tiempo real.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente a las 7:45 con la informaci&oacute;n del d&iacute;a anterior y a partir de las 19:30 para d&iacute;as pasados seg&uacute;n el calendario de liquidaciones.</p>
+"
+768;Ingreso/Coste unitario para la demanda por el excedente/déficit de los desvíos;<p>Es el resultado del dividir por la demanda el saldo resultante de sumar las energías gestionadas finalmente en todos los servicios de ajuste del sistema con la energía utilizada en el cálculo del precio de los desvíos medidos. Dicha energía se calcula como el saldo total de la energía de balance RR, regulación terciaria y regulación secundaria para la hora de publicación del precio del desvío en tiempo real.</p><p><b>Publicación:</b> diariamente a las 7:45 con la información del día anterior y a partir de las 19:30 para días pasados según el calendario de liquidaciones.</p>
+778;Precio medio pagos por capacidad para demanda;<p>Los Pagos por Capacidad consisten, en un pago regulado para financiar el servicio de capacidad de potencia a medio y largo plazo ofrecido por las instalaciones de generación al sistema eléctrico. Este concepto regulado se encuentra incluido en el Término de Energía.</p><p>En concreto este indicador se refiere a los pagos por capacidad para la demanda.</p><p><b>Publicación:</b> mensualmente el día 1 de cada mes para el mes D.</p>
+836;Demanda proveedores del servicio de interrumpibilidad Madera;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial de la madera.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+837;Demanda proveedores del servicio de interrumpibilidad Siderurgia;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial de la siderurgia.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+838;Demanda proveedores del servicio de interrumpibilidad Papel;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial del papel.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+839;Demanda proveedores del servicio de interrumpibilidad Desalación;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial de la desalación.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+840;Demanda proveedores del servicio de interrumpibilidad Metalurgia;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial de la metalurgia.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+841;Demanda proveedores del servicio de interrumpibilidad Química;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial de la química.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+842;Demanda proveedores del servicio de interrumpibilidad Maquinaria;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial de la maquinaria.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+844;Demanda proveedores del servicio de interrumpibilidad Vidrio;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial del vidrio.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+845;Demanda proveedores del servicio de interrumpibilidad Cemento;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad del sector industrial del cemento.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+846;Demanda proveedores del servicio de interrumpibilidad Varios;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>En concreto este indicador se refiere a los proveedores del servicio de la interrumpibilidad de varios sectores industriales.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+847;Demanda proveedores del servicio de interrumpibilidad;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>Este indicador se puede desglosar por Comunidades Autónomas.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+1192;Demanda en barras de central ;<p>Es la energía procedente de las centrales de régimen ordinario, régimen especial y del saldo de los intercambios internacionales medida en bornes de alternador deducidos los consumos de generación y bombeo. Incluye las pérdidas.</p><p> </p><p><b>Publicación:</b> mensualmente la información del mes M-8 y meses anteriores siempre que se reciban nuevas medidas.</p><p> </p>
+1193;Demanda en consumo;<p>Energía que ha consumido por los distintos clientes. La demanda de consumo llega al Sistema de Medidas (SIMEL) en distintos momentos, según el tipo de punto frontera.</p><p>La demanda de los clientes tipo 1 y 2 está disponible en SIMEL el mes M+1 y la demanda de los clientes tipo 3, 4 y 5 está disponible el mes M+8.</p><p> </p><p><b>Publicación:</b> mensualmente la información del mes M-8 y meses anteriores siempre que se reciban nuevas medidas.</p>
+1194;Demanda medida discriminación horaria Sin discriminación horaria;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>En concreto este indicador se refiere a las medidas de consumo para la tarifa sin discriminación horaria.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1195;Demanda medida discriminación horaria G0 GENERAL ALTA TENSIÓN;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>En concreto este indicador se refiere a las medidas de consumo para la tarifa general de alta tensión.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1196;Demanda medida discriminación horaria E1 TARIFA DE UN PERIODO;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>En concreto este indicador se refiere a las medidas de consumo para la discriminación horaria de 1 periodo.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1197;Demanda medida discriminación horaria E2 TARIFA DE DOS PERIODOS;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>En concreto este indicador se refiere a las medidas de consumo para la discriminación horaria de 2 periodos.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1198;Demanda medida discriminación horaria E3 TARIFA DE TRES PERIODOS;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>En concreto este indicador se refiere a las medidas de consumo para la discriminación horaria de 3 periodos.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1199;Demanda medida discriminación horaria E4 TARIFA DE TRES PERIODOS CON DISCRIMINACIÓN HORARIA DE TIPO 4;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>En concreto este indicador se refiere a las medidas de consumo para la discriminación horaria de 3 periodos y tipo 4.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1200;Demanda medida nivel de tensión Sin nivel tensión;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo sin nivel de tensión.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1201;Demanda medida nivel de tensión E0 Baja tensión;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión E0 Baja tensión.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1202;Demanda medida nivel de tensión E1 >= 1 kV y < 14 kV;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión E1 >= 1 kV y < 14 kV.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1203;Demanda medida nivel de tensión E2 >= 14 kV y < 36 kV;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión  E2 >= 14 kV y < 36 kV.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1204;Demanda medida nivel de tensión E3 >= 36 kV y < 72.5 kV;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión E3 >= 36 kV y < 72.5 kV.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1205;Demanda medida nivel de tensión E4 >= 72.5 kV y < 145 kV;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión E4 >= 72.5 kV y < 145 kV.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1206;Demanda medida nivel de tensión E5 >= 145 kV y < 220 kV;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión E5 >= 145 kV y < 220 kV.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1207;Demanda medida nivel de tensión E6 >= 220 kV;<p>Medidas de consumo según el nivel de tensión.</p><p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensión  E6 >= 220 kV.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p><p></p>
+1208;Demanda medida tarifa de acceso Sin tarifa de acceso;<p>La tarifa de acceso es la tarifa que paga la compañía Comercializadora a la compañía Distribuidora por el uso de la red de distribución de la energía.</p><p>Es una tarifa fijada por el Gobierno y que paga el cliente a través de su compañía Comercializadora cuando contrata una tarifa en mercado libre.</p><p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso Sin tarifa de acceso.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+1209;Demanda medida tarifa de acceso 2.0 GENERAL BAJA TENSIÓN, POTENCIA NO SUPERIOR A 15 KW ;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 2.0 GENERAL BAJA TENSI&Oacute;N, POTENCIA NO SUPERIOR A 15 KW .</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1210;Demanda medida tarifa de acceso 2.1 GENERAL BAJA TENSIÓN, POTENCIA SUPERIOR A 10 KW Y NO SUPERIOR A 15 KW;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 2.1&nbsp;GENERAL BAJA TENSI&Oacute;N, POTENCIA SUPERIOR A 10 KW Y NO SUPERIOR A 15 KW.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1211;Demanda medida tarifa de acceso 2.0 GENERAL BAJA TENSIÓN, POTENCIA NO SUPERIOR A 10 KW ;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 2.0&nbsp;GENERAL BAJA TENSI&Oacute;N, POTENCIA NO SUPERIOR A 10 KW .</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1212;Demanda medida tarifa de acceso 3.0A GENERAL BAJA TENSIÓN;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 3.0A&nbsp;GENERAL BAJA TENSI&Oacute;N.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1213;Demanda medida tarifa de acceso 3.1A DE 1 A 36 KV DE TRES PERIODOS;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 3.1A&nbsp;DE 1 A 36 KV DE TRES PERIODOS.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1214;Demanda medida tarifa de acceso 4.0 GENERAL BAJA TENSIÓN LARGA UTILIZACIÓN;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 4.0&nbsp;GENERAL BAJA TENSI&Oacute;N LARGA UTILIZACI&Oacute;N.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1215;Demanda medida tarifa de acceso 6.1 >= 1 KV Y < 36 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.1 &gt;= 1 KV Y &lt; 36 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1216;Demanda medida tarifa de acceso 6.2 >= 30 KV Y < 72.5 KV;"<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.2 &gt;= 30&nbsp;KV Y &lt; 72.5 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1217;Demanda medida tarifa de acceso 6.3 >= 72.5 KV Y < 145 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.3 &gt;= 72.5 KV Y &lt; 145 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1218;Demanda medida tarifa de acceso 6.4 >= 145 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.4 &gt;= 145 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1219;Demanda medida tarifa de acceso 6.5 CONEXIONES INTERNACIONALES;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.5 CONEXIONES INTERNACIONALES.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1220;Demanda medida tarifa de acceso B.0 GENERAL BAJA TENSIÓN ALUMBRADO PÚBLICO;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso B.0 GENERAL BAJA TENSI&Oacute;N ALUMBRADO P&Uacute;BLICO.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1221;Demanda medida tarifa de acceso D.1 DISTRIBUIDORES NO SUPERIORES 36 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso D.1 DISTRIBUIDORES NO SUPERIORES 36 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1222;Demanda medida tarifa de acceso D.2 DISTRIBUIDORES MAYOR DE 36 KV Y NO SUPERIOR A 72.5 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso D.2 DISTRIBUIDORES MAYOR DE 36 KV Y NO SUPERIOR A 72.5 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1223;Demanda medida tarifa de acceso D.3 DISTRIBUIDORES MAYOR DE 72.5 KV Y NO SUPERIOR A 145 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso D.3 DISTRIBUIDORES MAYOR DE 72.5 KV Y NO SUPERIOR A 145 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1224;Demanda medida tarifa de acceso D.4 DISTRIBUIDORES DE MAS DE 145 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso D.4 DISTRIBUIDORES DE MAS DE 145 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1225;Demanda medida tarifa de acceso G.1 GENERAL ALTA TENSIÓN >= 1 KV Y < 14 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso G.1 GENERAL ALTA TENSI&Oacute;N &gt;= 1 KV Y &lt; 14 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1226;Demanda medida tarifa de acceso G.2 GENERAL ALTA TENSIÓN >= 14 KV Y < 36 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso G.2 GENERAL ALTA TENSI&Oacute;N &gt;= 14 KV Y &lt; 36 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1227;Demanda medida tarifa de acceso G.3 GENERAL ALTA TENSIÓN >= 36 KV Y < 72.5 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso G.3 GENERAL ALTA TENSI&Oacute;N &gt;= 36 KV Y &lt; 72.5 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1228;Demanda medida tarifa de acceso G.4 GENERAL ALTA TENSIÓN >= 72.5 KV Y < 145 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso G.4 GENERAL ALTA TENSI&Oacute;N &gt;= 72.5 KV Y &lt; 145 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1229;Demanda medida tarifa de acceso G.5 GENERAL ALTA TENSIÓN > 145 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso G.5 GENERAL ALTA TENSI&Oacute;N &gt; 145 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1230;Demanda medida tarifa de acceso G.6 GENERAL ALTA TENSIÓN CONEXIONES INTERNACIONALES;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso G.6 GENERAL ALTA TENSI&Oacute;N CONEXIONES INTERNACIONALES.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1231;Demanda medida tarifa de acceso R.0 GENERAL BAJA TENSIÓN RIEGOS AGRÍCOLAS;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso R.0 GENERAL BAJA TENSI&Oacute;N RIEGOS AGR&Iacute;COLAS.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1232;Demanda medida tarifa de acceso T.1 TRACCIÓN NO SUPERIOR A 36 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso T.1 TRACCI&Oacute;N NO SUPERIOR A 36 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1233;Demanda medida tarifa de acceso T.2 TRACCIÓN MAYOR DE 36 KV Y NO SUPERIOR A 72.5 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso T.2 TRACCI&Oacute;N MAYOR DE 36 KV Y NO SUPERIOR A 72.5 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1234;Demanda medida tarifa de acceso T.3 TRACCIÓN MAYOR DE 72.5 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso T.3 TRACCI&Oacute;N MAYOR DE 72.5 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1293;Demanda real;"<p>Es el valor real de la demanda de energía eléctrica medida en tiempo real.</p>
+<p>Los datos representados en este indicador se refieren a datos Peninsulares.</p>
+<p><b>Publicación:</b> cada 5 minutos con la información de los 5 minutos anteriores.</p>"
+1335;Demanda del sistema a efectos del cálculo de perfiles;<p>Perfil final es el perfil de carga que se utilizará para obtener las medidas horarias de los consumidores de un determinado tipo, a partir de registros de medida no horarios.</p><p>Los perfiles finales se calculan según el método de cálculo descrito en la <a href=http://www.boe.es/boe/dias/2015/12/30/pdfs/BOE-A-2015-14277.pdf target=_blank>Resolución de 23 de diciembre de 2015 (y corrección de errores de 30 de marzo de 2016)</a>, de la Dirección General de Política Energética y Minas. Para el cálculo de dichos perfiles se utiliza la demanda prevista por el Operador del Sistema.</p><p>En concreto este indicador se refiere a la demanda del sistema a efectos de la determinación de los perfiles finales de consumo, que se obtiene integrando horariamente los datos de demanda estimados en tiempo real por Red Eléctrica, a partir de telemedidas y valores programados.</p><p>  </p><p><b>Publicación:</b> el día 1 de cada mes antes con los datos del mes M-1 y se actualiza el día 5.</p>
+1336;Precio medio de la demanda en los SNP por subsistema;<p>Precio medio ponderado de adquisición de energía de los subsistemas no peninsulares.</p><p>Este indicador por defecto proporciona el detalle del precio de la demanda en cada uno de los subsistemas no peninsulares.</p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1338;Volumen neto de los desvíos generación-demanda;<p>Suma de los desvíos a subir y a bajar de generación respecto a la demanda en una hora, cada uno de ellos con su signo.</p><p><b>Publicación:</b> cada hora con la información del día D calculada hasta el momento.</p>
+1339;Demanda en Gran Canaria;<p>Energía de adquisición en el subsistema de Gran Canaria perteneciente al sistema no peninsular de Canarias. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1340;Demanda en Lanzarote y Fuerteventura;<p>Energía de adquisición en el subsistema de Lanzarote y Fuerteventura perteneciente al sistema no peninsular de Canarias. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1341;Demanda en Tenerife;<p>Energía de adquisición en el subsistema de Tenerife perteneciente al sistema extrapeninsular de Canarias. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1342;Demanda en La Palma;<p>Energía de adquisición en el subsistema de La Palma perteneciente al sistema no peninsular de Canarias. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1343;Demanda en La Gomera;<p>Energía de adquisición en el subsistema de La Gomera perteneciente al sistema no peninsular de Canarias. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1344;Demanda en El Hierro;<p>Energía de adquisición en el subsistema de El Hierro perteneciente al sistema no peninsular de Canarias. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1345;Demanda en Mallorca - Menorca;<p>Energía de adquisición en el subsistema de Mallorca-Menorca perteneciente al sistema no peninsular de Baleares. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1346;Demanda en Ibiza - Formentera;<p>Energía de adquisición en el subsistema de Ibiza-Formentera perteneciente al sistema no peninsular de Baleares. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1347;Demanda en Ceuta;<p>Energía de adquisición en el sistema no peninsular de Ceuta. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1348;Demanda en Melilla;<p>Energía de adquisición en el sistema no peninsular de Melilla. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1369;Demanda medida tarifa de acceso 6.1A >= 1 KV Y < 30 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.1A&nbsp;&gt;= 1 KV Y &lt; 30 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1370;Demanda medida tarifa de acceso 6.1B >= 30 KV Y < 36 KV;"
+
+<p>La tarifa de acceso es la tarifa que paga la compa&ntilde;&iacute;a Comercializadora a la compa&ntilde;&iacute;a Distribuidora por el uso de la red de distribuci&oacute;n de la energ&iacute;a.</p>
+
+<p>Es una tarifa fijada por el Gobierno y que paga el cliente a trav&eacute;s de su compa&ntilde;&iacute;a Comercializadora cuando contrata una tarifa en mercado libre.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para la tarifa de acceso 6.1B&nbsp;&gt;= 30 KV Y &lt; 36 KV.</p>
+
+<p><b>Publicaci&oacute;n:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1393;Demanda medida nivel de tensión EA >= 1 kV y < 30 kV;"<p>Medidas de consumo seg&uacute;n el nivel de tensi&oacute;n.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensi&oacute;n EA &gt;= 1 kV y &lt; 30 kV.</p>
+
+<p><b>Publicaci&oacute;n:</b>&nbsp;diariamente cada vez que lleguen nuevas medidas a partir del mes M+8</p>
+
+<p>&nbsp;</p>
+"
+1394;Demanda medida nivel de tensión EB >= 30 kV y < 36 kV;"<p>Medidas de consumo seg&uacute;n el nivel de tensi&oacute;n.</p>
+
+<p>En concreto este indicador se refiere a las medidas de consumo para el nivel de tensi&oacute;n&nbsp;EB &gt;= 30 kV y &lt; 36 kV.</p>
+
+<p><b>Publicaci&oacute;n:</b>&nbsp;diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+"
+1690;Demanda en Mallorca - Menorca - Ibiza - Formentera;<p>Energía de adquisición en el subsistema único de Baleares perteneciente al sistema no peninsular de Baleares. </p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+1740;Demanda Real SNP;"<p>Es el valor real de la demanda de energ&iacute;a el&eacute;ctrica medida en tiempo real de los sistemas no peninsulares.</p>
+
+<p><b>Publicaci&oacute;n:</b> cada 10 minutos con la informaci&oacute;n de los 10 minutos anteriores.</p>
+"
+1929;Potencia activada en el servicio de respuesta activa de la demanda;<p>Es un servicio específico de balance del sistema eléctrico peninsular español que tiene por objeto hacer frente a situaciones de escasez de reserva de balance a subir mediante la obtención de recursos adicionales a los ya disponibles mediante la utilización de los servicios estándar de balance europeos. </p><p>Este servicio se encuentra regulado en el P.O. 7.5</p><p>En concreto este indicador se refiere al volumen de potencia activada en el servicio de respuesta activa de la demanda.</p><p><b>Publicación:</b> a más tardar, 30 minutos después del correspondiente periodo de programación.</p>
+1930;Precio marginal en el servicio de respuesta activa de la demanda;<p>Es un servicio específico de balance del sistema eléctrico peninsular español que tiene por objeto hacer frente a situaciones de escasez de reserva de balance a subir mediante la obtención de recursos adicionales a los ya disponibles mediante la utilización de los servicios estándar de balance europeos. </p><p>Este servicio se encuentra regulado en el P.O. 7.5 </p><p>En concreto este indicador se refiere al precio marginal asignado a la activación del servicio de respuesta activa de la demanda. </p><p><b>Publicación:</b> diariamente a las 7:45 con la información del día anterior y a partir de las 19:30 para días pasados según el calendario de liquidaciones. </p>
+1931;Energía asignada en el servicio de respuesta activa de la demanda;<p>Es un servicio específico de balance del sistema eléctrico peninsular español que tiene por objeto hacer frente a situaciones de escasez de reserva de balance a subir mediante la obtención de recursos adicionales a los ya disponibles mediante la utilización de los servicios estándar de balance europeos. </p><p>Este servicio se encuentra regulado en el P.O. 7.5 </p><p>En concreto este indicador se refiere a la energía activada en el servicio de respuesta activa de la demanda. </p><p><b>Publicación:</b> a más tardar, 30 minutos después del correspondiente periodo de programación. </p>
+1932;Derechos de cobro de la activación del servicio de respuesta activa de la demanda;<p>Es un servicio específico de balance del sistema eléctrico peninsular español que tiene por objeto hacer frente a situaciones de escasez de reserva de balance a subir mediante la obtención de recursos adicionales a los ya disponibles mediante la utilización de los servicios estándar de balance europeos. </p><p>Este servicio se encuentra regulado en el P.O. 7.5 </p><p>En concreto este indicador se refiere a los derechos de cobro asociados a la activación del servicio de respuesta activa de la demanda. </p><p><b>Publicación:</b> diariamente a las 7:45 con la información del día anterior y a partir de las 19:30 para días pasados según el calendario de liquidaciones.</p>
+2037;Demanda real nacional;
+10004;Demanda real suma de generación;<p>Es el sumatorio de la medida en tiempo real para los distintos tipos de producción.</p><p>El desglose de este indicador proporciona los MW generados por cada tipo de producción medidos en tiempo real.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+10058;Demanda en consumo diferencia generación - pérdidas;<p>Demanda calculada como resta de las medidas de generación menos las pérdidas de transporte.</p><p>El desglose de este indicador proporciona el detalle de las medidas de generación para cada tipo de producción y las pérdidas de transporte. </p><p>Es posible además obtener la información a nivel de provincia.</p><p><b>Publicación:</b> mensualmente con las medidas del mes M-1 y siempre que se reciban nuevas medidas para meses anteriores.</p>
+10059;Demanda proveedores del servicio de interrumpibilidad Sectores;<p>Es el valor de potencia activa que se podría dejar de consumir por los proveedores del servicio de interrumpibilidad en el caso de la aplicación de una orden de reducción de potencia menos su potencia residual (potencia máxima contratada).</p><p>El desglose de este indicador detalla la demanda interrumpible por sector industrial.</p><p><b>Publicación:</b> cada 10 minutos con la información de los 10 minutos anteriores.</p>
+10243;Demanda en Canarias;<p>Energía de adquisición en el sistema no peninsular de Canarias. </p><p>Su desglose proporciona la energía demandada en los diferentes subsistemas de Canarias.</p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+10244;Demanda en Baleares;<p>Energía de adquisición en el sistema no peninsular de Baleares.</p><p>El desglose de este indicador proporciona el detalle de la demanda en los diferentes subsistemas de Baleares.</p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+10245;Demanda en los SNP;<p>Energía de adquisición de los sistemas no peninsulares.</p><p>El desglose de este indicador proporciona el detalle de la demanda en cada uno de los subsistemas no peninsulares.</p><p><b>Publicación:</b> diariamente a las 7:45 con los datos del día D-2.</p>
+10267;Demanda medida discriminación horaria total;<p>La discriminación horaria es una modalidad de tarifa eléctrica, donde se establece un precio diferente según el tramo del día.</p><p>El desglose de este indicador proporciona el detalle de las medidas de consumo para cada uno de los tipos de tarifa de discriminación horaria.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+10268;Demanda medida tarifa de acceso total;<p>La tarifa de acceso es la tarifa que paga la compañía Comercializadora a la compañía Distribuidora por el uso de la red de distribución de la energía.</p><p>Es una tarifa fijada por el Gobierno y que paga el cliente a través de su compañía Comercializadora cuando contrata una tarifa en mercado libre.</p><p>El desglose de este indicador proporciona el detalle de las medidas de consumo para las distintas tarifas de acceso.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+10269;Demanda medida nivel de tensión total;<p>Medidas de consumo según el nivel de tensión.</p><p>El desglose de este indicador proporciona el detalle de las medidas de consumo para los distintos tipos de nivel de tensión.</p><p><b>Publicación:</b> diariamente cada vez que lleguen nuevas medidas a partir del mes M+8.</p>
+10350;Demanda real suma de generación SNP;"<p>Es el sumatorio de la medida en tiempo real para los distintos tipos de producci&oacute;n en los sistemas no peninsulares.</p>
+
+<p>El desglose de este indicador proporciona los MW generados por cada tipo de producci&oacute;n medidos en tiempo real.</p>
+
+<p><b>Publicaci&oacute;n:</b> cada 10 minutos con la informaci&oacute;n de los 10 minutos anteriores.</p>
+"
+10412;Precio medio ponderado de activación del servicio de respuesta activa de la demanda ;<p> Es un servicio específico de balance del sistema eléctrico peninsular español que tiene por objeto hacer frente a situaciones de escasez de reserva de balance a subir mediante la obtención de recursos adicionales a los ya disponibles mediante la utilización de los servicios estándar de balance europeos. </p><p>Este servicio se encuentra regulado en el P.O. 7.5 </p><p>En concreto este indicador se refiere al precio medio ponderado resultante del proceso de asignación del servicio de respuesta activa de la demanda. </p><p><b>Publicación:</b> a más tardar, 30 minutos después del correspondiente periodo de programación.</p>
