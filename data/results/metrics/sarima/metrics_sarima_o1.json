@@ -1,8 +1,12 @@
 {
     "model_name": "SARIMA_O1",
-    "model_type": "statistical_baseline",
+    "family": "Estad\u00edstico",
+    "type": "Puntual (SARIMA/SARIMAX)",
+    "train_end_year": 2023,
+    "test_year": 2024,
+    "target": "demanda",
     "order": [
-        0,
+        1,
         0,
         1
     ],
@@ -12,12 +16,12 @@
         1,
         24
     ],
-    "train_start": "2023-01-01 00:00:00+01:00",
-    "train_end": "2023-12-31 23:00:00+01:00",
-    "test_start": "2024-01-01 00:00:00+01:00",
-    "test_end": "2024-12-31 00:00:00+01:00",
-    "n_train": 8760,
-    "n_test": 8761,
-    "mae": 3568.3042437967056,
-    "rmse": 4467.924091093442
+    "exog_cols": [],
+    "aic": 132018.1943980065,
+    "bic": 132046.4833062859,
+    "mae": 2668.5618872486552,
+    "rmse": 3294.4547561777754,
+    "skew": -0.1388726499146899,
+    "kurtosis": -0.2577488669650503,
+    "runtime_sec": 33.468361064005876
 }

@@ -1,0 +1,14 @@
+{
+    "model_name": "LGBM_p_t_XAI",
+    "family": "ML",
+    "type": "Puntual (LGBM)",
+    "cal_year": 2023,
+    "test_year": 2024,
+    "train_end_year": 2022,
+    "target": "demanda",
+    "mae": 1103.5767546522122,
+    "rmse": 1474.8564700258546,
+    "skew": -0.21411417899526447,
+    "kurtosis": 2.7057492763577216,
+    "n_features": 12
+}

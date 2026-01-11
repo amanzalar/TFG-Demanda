@@ -1,0 +1,20 @@
+{
+    "model_name": "CQR_O4a_2021",
+    "family": "Predicci\u00f3n Conforme",
+    "type": "Intervalo (CQR - Split Conformal)",
+    "cal_year": 2021,
+    "test_year": 2024,
+    "train_end_year": 2020,
+    "target": "demanda",
+    "confidence": 0.8,
+    "alpha": 0.19999999999999996,
+    "mae": 1770.2628034823133,
+    "rmse": 2190.1349362315455,
+    "target_coverage": 0.8,
+    "real_coverage": 0.5852686703096539,
+    "average_width": 3998.541800167739,
+    "winkler_score": 8787.408333524898,
+    "q_factor": 203.17776137557408,
+    "skew": 0.06398373061838215,
+    "kurtosis": 1.423594752187154
+}

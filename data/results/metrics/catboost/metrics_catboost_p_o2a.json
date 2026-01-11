@@ -1,0 +1,14 @@
+{
+    "model_name": "CatBoost_p_O2a",
+    "family": "ML",
+    "type": "Puntual (CatBoost)",
+    "cal_year": 2023,
+    "test_year": 2024,
+    "train_end_year": 2022,
+    "target": "demanda",
+    "mae": 1415.3785368665142,
+    "rmse": 1849.1547123236148,
+    "skew": 0.020896965763256465,
+    "kurtosis": 1.6679244408808813,
+    "n_features": 7
+}

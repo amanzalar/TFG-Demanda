@@ -1,0 +1,20 @@
+{
+    "model_name": "ACI_O5c_ST",
+    "family": "Predicci\u00f3n Conforme",
+    "type": "Intervalo (ACI - Adaptive Conformal Inference)",
+    "cal_year": 2023,
+    "test_year": 2024,
+    "train_end_year": 2022,
+    "target": "demanda",
+    "confidence": 0.8,
+    "alpha0": 0.19999999999999996,
+    "gamma": 0.005,
+    "mae": 1114.2046158707594,
+    "rmse": 1597.9320850982924,
+    "target_coverage": 0.8,
+    "real_coverage": 0.7956511839708561,
+    "average_width": 3619.630948221965,
+    "winkler_score": 5229.135736167994,
+    "skew": -2.3323993013908426,
+    "kurtosis": 30.904272412949744
+}

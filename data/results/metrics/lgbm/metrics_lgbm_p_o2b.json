@@ -1,0 +1,14 @@
+{
+    "model_name": "LGBM_p_O2b",
+    "family": "ML",
+    "type": "Puntual (LGBM)",
+    "cal_year": 2023,
+    "test_year": 2024,
+    "train_end_year": 2022,
+    "target": "demanda",
+    "mae": 1334.2751225142847,
+    "rmse": 1788.578442682491,
+    "skew": -0.10311455577877182,
+    "kurtosis": 2.0537436405686353,
+    "n_features": 7
+}

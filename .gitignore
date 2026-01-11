@@ -19,4 +19,7 @@ __pycache__/
 .idea/
 
 # Archivos de macOS
+.DS_Store.DS_Store
 .DS_Store
+__pycache__/
+.ipynb_checkpoints/

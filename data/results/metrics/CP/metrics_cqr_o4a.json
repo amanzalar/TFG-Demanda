@@ -1,0 +1,20 @@
+{
+    "model_name": "CQR_O4a",
+    "family": "Predicci\u00f3n Conforme",
+    "type": "Intervalo (CQR - Split Conformal)",
+    "cal_year": 2023,
+    "test_year": 2024,
+    "train_end_year": 2022,
+    "target": "demanda",
+    "confidence": 0.8,
+    "alpha": 0.19999999999999996,
+    "mae": 1342.6107296119537,
+    "rmse": 1758.5674140887554,
+    "target_coverage": 0.8,
+    "real_coverage": 0.850523679417122,
+    "average_width": 4786.156781941886,
+    "winkler_score": 5988.441073299427,
+    "q_factor": 783.0820033936635,
+    "skew": 0.199801132129777,
+    "kurtosis": 1.9363238670249334
+}

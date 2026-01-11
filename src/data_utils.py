@@ -1,280 +1,396 @@
+"""
+Utilidades de datos y ETL del TFG.
+
+Este módulo concentra:
+- Carga estándar de datasets ya procesados (demanda / dataset maestro).
+- Creación de *features* temporales (calendario + festivos).
+- Consolidación y resampleo de descargas mensuales de ESIOS.
+- Descarga resumible de ESIOS.
+- Descarga y agregación de temperatura histórica (Open-Meteo) para construir una serie peninsular ponderada.
+
+Nota: aquí se prioriza reproducibilidad y trazabilidad frente a “micro-optimizaciones”.
+"""
+
 import glob
+import os
+import time
+from pathlib import Path
+
 import requests
 import pandas as pd
 import holidays
 from tqdm.auto import tqdm
-import time
-import os
 
-# --- CONSTANTES GLOBALES DEL PROYECTO ---
+import openmeteo_requests
+import requests_cache
+from retry_requests import retry
 
-# Lista común de features categóricas para usar en los modelos.
+
+# Lista de features categóricas para modelos (LightGBM/CatBoost).
+# 'anio', 'dia_mes' y 'semana_anio' se tratan como numéricas.
 FEATURES_CATEGORICAS = [
-    'hora',
-    'dia_semana',
-    'dia_mes',
-    'semana_anio',
-    'mes',
-    'anio',
-    'es_festivo'
+    "hora",
+    "dia_semana",
+    "mes",
+    "es_festivo",
 ]
 
-def download_esios_resumable(api_key: str,
-                             indicator_id: int,
-                             start_date_str: str,
-                             end_date_str: str,
-                             data_path: str,
-                             time_trunc: str = 'hour'):
+
+def utc_to_local(df_utc: pd.DataFrame, local_tz: str = "Europe/Madrid") -> pd.DataFrame:
     """
-    Descarga datos de ESIOS, guardando CADA MES en un CSV
-    para que la descarga sea reanudable.
+    Convierte el índice temporal a la zona horaria local.
+
+    - Si el índice es naive, se asume que está en UTC y se localiza.
+    - Si ya es tz-aware, se convierte directamente.
 
     Args:
-        api_key (str): API key de ESIOS.
-        indicator_id (int): ID del indicador.
-        start_date_str (str): Fecha de inicio.
-        end_date_str (str): Fecha de fin.
-        data_path (str): Ruta a la carpeta 'data' del proyecto.
-        time_trunc (str): Granularidad ('hour', 'ten_minutes', 'day', 'month').
-    """
-
-    # Configuración de la llamada
-    BASE_URL = f"https://api.esios.ree.es/indicators/{indicator_id}"
-    headers = {'Accept': 'application/json', 'x-api-key': api_key}
-
-    # Carpeta para el indicador y granularidad
-    monthly_dir = os.path.join(data_path, "raw", f"monthly_{indicator_id}_{time_trunc}")
-    os.makedirs(monthly_dir, exist_ok=True)
-    print(f"Los archivos se guardarán en: {monthly_dir}")
-
-    start_date_dt = pd.to_datetime(start_date_str)
-    end_date_dt = pd.to_datetime(end_date_str)
-
-    # Rango mensual sobre el que iterar
-    monthly_periods = pd.date_range(
-        start=start_date_dt.replace(day=1),
-        end=end_date_dt,
-        freq='MS'
-    )
-
-    print(f"Iniciando descarga reanudable {len(monthly_periods)} meses (ID: {indicator_id}, Trunc: {time_trunc})...")
-
-    for month_start_dt in tqdm(monthly_periods, desc=f"Progreso ID {indicator_id}"):
-
-        month_str = month_start_dt.strftime('%Y-%m')
-
-        # Saltar si el fichero de ese mes existe
-        file_name = f"data_{indicator_id}_{time_trunc}_{month_str}.csv"
-        file_path = os.path.join(monthly_dir, file_name)
-
-        if os.path.exists(file_path):
-            continue
-
-        # Fechas de ini / fin, acotadas por el rango global
-        api_start_date = max(month_start_dt, start_date_dt)
-        api_end_date = min(
-            (month_start_dt + pd.offsets.MonthEnd(1)).replace(hour=23, minute=59, second=59),
-            end_date_dt
-        )
-        params = {
-            'start_date': api_start_date.isoformat(),
-            'end_date': api_end_date.isoformat(timespec='seconds'),
-            'time_trunc': time_trunc
-        }
-
-        # Reintentos
-        max_retries = 5
-        success = False
-
-        for attempt in range(max_retries):
-            try:
-                response = requests.get(BASE_URL, headers=headers, params=params)
-                response.raise_for_status()
-                data = response.json()
-
-                if 'indicator' in data and 'values' in data['indicator']:
-                    values = data['indicator']['values']
-                    if values:
-                        df_chunk = pd.DataFrame(values)
-
-                        # Renombrar 'value' por el short_name del indicador
-                        col_name = data['indicator'].get('short_name', f'value_{indicator_id}')
-                        df_chunk = df_chunk.rename(columns={'value': col_name})
-
-                        df_chunk.to_csv(file_path, index=False)
-                        success = True
-                        break
-                    else:
-                        print(f"No hay datos para {month_str} (lista de valores vacía).")
-                        success = True
-                        break
-
-            except requests.exceptions.RequestException as e:
-                print(
-                    f"Error ({e.__class__.__name__}) ID {indicator_id} {month_str} (Intento {attempt + 1}/{max_retries})...")
-                if attempt == max_retries - 1:
-                    print(f"Falló la descarga de {month_str} tras {max_retries} intentos. Abortando.")
-                else:
-                    time.sleep(10 * (attempt + 1))
-
-        if not success:
-            print(f"Abortando la descarga del ID {indicator_id}.")
-            break
-
-    print(f"Proceso de descarga terminado para el ID {indicator_id}.")
-
-
-
-def consolidate_and_resample(data_path: str,
-                             indicator_id: int,
-                             time_trunc: str,
-                             resample_freq: str = 'h') -> pd.DataFrame:
-    """
-    Une todos los CSV mensuales de un indicador y los remuestrea a la
-    frecuencia indicada usando la media.
-
-    Args:
-        data_path (str): Ruta a la carpeta 'data' del proyecto.
-        indicator_id (int): ID del indicador.
-        time_trunc (str): Granularidad original ('ten_minutes', 'five_minutes').
-        resample_freq (str): Frecuencia objetivo (por defecto horaria, 'h')
+        df_utc: DataFrame con índice temporal.
+        local_tz: Zona horaria destino.
 
     Returns:
-        pd.DataFrame: DataFrame consolidado y remuestreado.
+        Copia del DataFrame con el índice convertido a `local_tz`.
     """
-
-    folder_name = f"monthly_{indicator_id}_{time_trunc}"
-    monthly_dir = os.path.join(data_path, "raw", folder_name)
-
-    search_pattern = os.path.join(monthly_dir, f"data_{indicator_id}_*.csv")
-    all_files = sorted(glob.glob(search_pattern))
-
-    if not all_files:
-        print(f"No se encontraron CSVs en {monthly_dir}")
-        return pd.DataFrame()
-
-    print(f"Consolidando {len(all_files)} archivos de {folder_name}...")
-
-    df_list = []
-    for f in tqdm(all_files, desc=f"Leyendo ID {indicator_id} ({time_trunc})"):
-        try:
-            df_chunk = pd.read_csv(f)
-            df_list.append(df_chunk)
-        except Exception as e:
-            print(f"Error leyendo el archivo {f}: {e}")
-
-    if not df_list:
-        print("No se ha podido leer ningún archivo.")
-        return pd.DataFrame()
-
-    final_df = pd.concat(df_list, ignore_index=True)
-
-    # Procesamiento de columnas y fechas
-    # Fecha es 'datetime', valor es 'Demanda real'
-    try:
-        value_col = 'Demanda real'
-        final_df = final_df[['datetime', value_col]].copy()
-    except KeyError:
-        value_col = \
-        final_df.columns.drop(['datetime', 'value', 'datetime_utc', 'tz_time', 'geo_id', 'geo_name'], errors='ignore')[
-            0]
-        final_df = final_df[['datetime', value_col]].copy()
-
-    final_df['datetime'] = pd.to_datetime(final_df['datetime'], utc=True)
-    final_df = final_df.drop_duplicates(subset=['datetime'])
-    final_df = final_df.set_index('datetime').sort_index()
-
-    # Resample usando la media
-    print(f"Remuestreando datos de {time_trunc} a {resample_freq} usando la MEDIA...")
-    # Rellenar huecos ante del resample para que la media no falle
-    final_df = final_df.interpolate(method='time')
-    df_resampled = final_df.resample(resample_freq).mean()
-
-    # Renombrar la columna final
-    df_resampled = df_resampled.rename(columns={value_col: 'demanda_mw_avg'})
-
-    print(f"Consolidación y remuestreo completados para {indicator_id}.")
-    return df_resampled
-
-
-def utc_to_local(df_utc: pd.DataFrame, local_tz: str = 'Europe/Madrid') -> pd.DataFrame:
-    """
-    Convierte un DataFrame con índice DatetimeIndex CON ZONA HORARIA
-    (ej. UTC) a la zona horaria objetivo (por defecto 'Europe/Madrid').
-
-    Args:
-        df_utc (pd.DataFrame): DataFrame con índice DatetimeIndex timezone-aware.
-        local_tz (str): Zona horaria destino.
-
-    Returns:
-        pd.DataFrame: DataFrame con el índice en la zona horaria destino.
-    """
-
-    if not isinstance(df_utc.index, pd.DatetimeIndex):
-
-        raise TypeError("El índice del DataFrame debe ser de tipo DatetimeIndex.")
-
-    if df_utc.index.tz is None:
-        raise TypeError(
-            "El índice del DataFrame no tiene zona horaria (es 'naive'). "
-            "Esta función espera un índice con zona horaria (ej. UTC)."
-        )
-
     df_local = df_utc.copy()
-    df_local.index = df_local.index.tz_convert(local_tz)
 
+    if df_local.index.tz is None:
+        df_local.index = df_local.index.tz_localize("UTC")
+
+    df_local.index = df_local.index.tz_convert(local_tz)
     return df_local
 
 
-def fix_dst_nans(df: pd.DataFrame, target_column: str) -> pd.DataFrame:
+def fix_dst_nans(df: pd.DataFrame, method: str = "linear") -> pd.DataFrame:
     """
-    Detecta y corrige NaNs sistemáticos debidos a cambios de hora (DST),
-    rellenándolos con interpolación lineal.
+    Imputa huecos (NaNs) con interpolación.
+
+    Esto suele aparecer por ajustes de frecuencia, recortes o efectos del cambio horario.
+    Se aplica a todo el DataFrame y no hace nada si no hay nulos.
 
     Args:
-        df (pd.DataFrame): DataFrame con DatetimeIndex.
-        target_column (str): Columna a revisar (ej. 'demanda_mw_avg').
+        df: DataFrame con potenciales NaNs.
+        method: Método de interpolación de pandas.
 
     Returns:
-        pd.DataFrame: El DataFrame con los NaNs interpolados.
+        DataFrame interpolado si había NaNs; si no, el original sin cambios.
     """
-    null_count = df[target_column].isnull().sum()
-
-    if null_count > 0:
-        print(f"Detectados {null_count} nulos (DST). Rellenando con interpolación lineal...")
-
-        df[target_column] = df[target_column].interpolate(method='linear')
-
-        print(f"Nulos corregidos. Nulos restantes: {df[target_column].isnull().sum()}")
-
+    if df.isna().any().any():
+        # Se calcula por si se quiere inspeccionar; evitamos imprimir para no ensuciar el log.
+        _n_nans = df.isna().sum().sum()
+        df = df.interpolate(method=method)
     return df
 
+
+def load_and_prepare_dataset(file_path: Path) -> pd.DataFrame:
+    """
+    Protocolo estándar de carga para modelado (O1–O5).
+
+    Pasos (en orden):
+    1) Lee el CSV.
+    2) Normaliza el índice a datetime UTC.
+    3) Elimina duplicados de índice (keep='first').
+    4) Convierte a hora local (Europe/Madrid).
+    5) Fuerza frecuencia horaria y rellena huecos por interpolación.
+    6) Recorta el rango final (antes de 2025-01-01).
+
+    Args:
+        file_path: Ruta del CSV.
+
+    Returns:
+        DataFrame con índice horario en hora local y sin huecos (tras interpolación).
+    """
+    print(f"--- Cargando datos desde: {file_path.name} ---")
+
+    # 1) Lectura: control explícito del índice (evita parseo implícito)
+    df = pd.read_csv(file_path, index_col=0)
+
+    # 2) Índice a datetime UTC (tz-aware)
+    df.index = pd.to_datetime(df.index, utc=True)
+
+    # 3) Duplicados: esto suele venir de solapes o errores de origen
+    if df.index.duplicated().any():
+        n_dupes = df.index.duplicated().sum()
+        print(f"ALERTA: Eliminando {n_dupes} registros duplicados (keep='first').")
+        df = df[~df.index.duplicated(keep="first")]
+
+    # 4) Conversión a hora local para coherencia con análisis/modelado
+    df = utc_to_local(df, local_tz="Europe/Madrid")
+
+    # 5) Frecuencia horaria y “autocuración” de huecos
+    df = df.asfreq("h")
+    df = fix_dst_nans(df, method="linear")
+
+    # 6) Recorte final (evita colas fuera de periodo de estudio)
+    df = df[df.index < "2025-01-01"]
+
+    print(f"Carga completada. Shape: {df.shape} | Rango: {df.index[0]} a {df.index[-1]}")
+    return df
 
 
 def create_time_features(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Crea un conjunto de features temporales y exógenas ('es_festivo')
-    a partir de un DataFrame con DatetimeIndex (timezone-aware).
-    """
+    Crea variables de calendario a partir del índice temporal.
 
+    Incluye:
+    - hora, día de la semana, día del mes, semana ISO, mes, año
+    - indicador binario de festivo en España (`es_festivo`)
+
+    Nota importante:
+    - La comprobación de festivos se hace contra la FECHA LOCAL del índice.
+      Esto evita errores típicos cuando una serie se almacena en UTC pero se analiza en hora local.
+
+    Args:
+        df: DataFrame con índice DatetimeIndex (preferiblemente tz-aware).
+
+    Returns:
+        Copia del DataFrame con columnas temporales añadidas.
+    """
     df = df.copy()
 
-    # Features temporales
-    df['hora'] = df.index.hour
-    df['dia_semana'] = df.index.dayofweek # Lunes=0, Domingo=6
-    df['dia_mes'] = df.index.day
-    df['semana_anio'] = df.index.isocalendar().week
-    df['mes'] = df.index.month
-    df['anio'] = df.index.year
+    # Features temporales básicas
+    df["hora"] = df.index.hour
+    df["dia_semana"] = df.index.dayofweek
+    df["dia_mes"] = df.index.day
+    df["semana_anio"] = df.index.isocalendar().week
+    df["mes"] = df.index.month
+    df["anio"] = df.index.year
 
-    # Feature exógena 'es_festivo'. Festivo nacional en España.
-    spain_holidays = holidays.Spain(years=range(df.index.year.min(), df.index.year.max() + 1))
+    # Festivos (España): se genera el set una vez y se consulta en O(1)
+    years = range(df.index.year.min(), df.index.year.max() + 1)
+    spain_holidays = holidays.Spain(years=years)
+    holidays_set = set(spain_holidays.keys())
 
-    # Pasar el índice a naive + normalizado a medianoche para comparar con la lista de festivos
-    df_index_naive_norm = df.index.tz_convert(None).normalize()
-    hol_index = pd.DatetimeIndex(list(spain_holidays))
+    # `df.index` ya está en hora local (por el protocolo estándar).
+    # Se compara por fecha (sin hora) para que sea estable frente a DST.
+    df["es_festivo"] = [1 if ts.date() in holidays_set else 0 for ts in df.index]
 
-    df['es_festivo'] = df_index_naive_norm.isin(hol_index)
-
-    print(f"Features creadas. Columnas: {df.columns.tolist()}")
     return df
+
+
+def consolidate_and_resample(
+    data_path: Path,
+    indicator_id: int,
+    time_trunc: str,
+    resample_freq: str = "h",
+) -> pd.DataFrame:
+    """
+    Consolida CSVs mensuales descargados de ESIOS y los resamplea a frecuencia fija.
+
+    Entradas esperadas:
+    - Archivos en `data_path/raw/monthly_{indicator_id}_{time_trunc}/`
+    - Nombre: `data_{indicator_id}_*.csv`
+
+    Limpiezas clave:
+    - Descarta archivos vacíos.
+    - Elimina/combina duplicados por timestamp promediando.
+    - Interpola antes del resample para evitar huecos puntuales.
+
+    Args:
+        data_path: Raíz de datos del proyecto.
+        indicator_id: ID del indicador de ESIOS.
+        time_trunc: Resolución original (`ten_minutes`, `five_minutes`, etc.).
+        resample_freq: Frecuencia final para el resample (por defecto, hora).
+
+    Returns:
+        DataFrame con índice UTC y columna `demanda_mw_avg`.
+        Si no hay datos, devuelve `pd.DataFrame()` vacío.
+    """
+    folder_name = f"monthly_{indicator_id}_{time_trunc}"
+    monthly_dir = data_path / "raw" / folder_name
+
+    all_files = sorted(glob.glob(str(monthly_dir / f"data_{indicator_id}_*.csv")))
+    if not all_files:
+        print(f"No se encontraron archivos en {monthly_dir}")
+        return pd.DataFrame()
+
+    print(f"Consolidando {len(all_files)} archivos de {time_trunc}...")
+
+    df_list = [
+        pd.read_csv(f)
+        for f in tqdm(all_files, desc="Leyendo CSVs")
+        if os.path.getsize(f) > 0
+    ]
+    if not df_list:
+        return pd.DataFrame()
+
+    final_df = pd.concat(df_list, ignore_index=True)
+
+    # Selección de columna de valor: el nombre puede variar según la respuesta de la API
+    try:
+        value_col = "Demanda real"
+        final_df = final_df[["datetime", value_col]].copy()
+    except KeyError:
+        cols = final_df.columns.drop(
+            ["datetime", "value", "datetime_utc", "tz_time", "geo_id", "geo_name"],
+            errors="ignore",
+        )
+        value_col = cols[0]
+        final_df = final_df[["datetime", value_col]].copy()
+
+    final_df["datetime"] = pd.to_datetime(final_df["datetime"], utc=True)
+
+    # Duplicados por solape: se promedian para resolver el conflicto.
+    if final_df["datetime"].duplicated().any():
+        final_df = final_df.groupby("datetime", as_index=False).mean()
+
+    final_df = final_df.set_index("datetime").sort_index()
+
+    # Pre-relleno temporal (ayuda si hay huecos aislados antes del resample final)
+    final_df = final_df.interpolate(method="time")
+
+    # Resample final a frecuencia fija
+    df_resampled = final_df.resample(resample_freq).mean()
+    df_resampled = df_resampled.rename(columns={value_col: "demanda_mw_avg"})
+
+    return df_resampled
+
+
+def download_esios_resumable(
+    api_key: str,
+    indicator_id: int,
+    start_date_str: str,
+    end_date_str: str,
+    data_path: Path,
+    time_trunc: str = "hour",
+):
+    """
+    Descarga incremental (mes a mes) desde ESIOS, evitando repetir meses ya descargados.
+
+    - Si el fichero de un mes ya existe, se omite.
+    - Si una petición falla, reintenta hasta 5 veces con backoff simple.
+
+    Args:
+        api_key: Token de acceso a ESIOS.
+        indicator_id: ID del indicador.
+        start_date_str: Fecha inicio (YYYY-MM-DD).
+        end_date_str: Fecha fin (YYYY-MM-DD).
+        data_path: Raíz de datos del proyecto.
+        time_trunc: Resolución solicitada a la API (p.ej. `ten_minutes`, `five_minutes`, `hour`).
+
+    Returns:
+        None. Escribe CSVs en `data_path/raw/monthly_{indicator_id}_{time_trunc}/`.
+    """
+    base_url = f"https://api.esios.ree.es/indicators/{indicator_id}"
+    headers = {"Accept": "application/json", "x-api-key": api_key}
+
+    monthly_dir = data_path / "raw" / f"monthly_{indicator_id}_{time_trunc}"
+    monthly_dir.mkdir(parents=True, exist_ok=True)
+    print(f"Directorio de descarga: {monthly_dir}")
+
+    start_dt = pd.to_datetime(start_date_str)
+    end_dt = pd.to_datetime(end_date_str)
+
+    periods = pd.date_range(start=start_dt.replace(day=1), end=end_dt, freq="MS")
+
+    for month_start in tqdm(periods, desc=f"Descargando {indicator_id}"):
+        month_str = month_start.strftime("%Y-%m")
+        file_path = monthly_dir / f"data_{indicator_id}_{time_trunc}_{month_str}.csv"
+
+        if file_path.exists():
+            continue
+
+        api_start = max(month_start, start_dt)
+        api_end = min(
+            (month_start + pd.offsets.MonthEnd(1)).replace(hour=23, minute=59),
+            end_dt,
+        )
+
+        params = {
+            "start_date": api_start.isoformat(),
+            "end_date": api_end.isoformat(timespec="seconds"),
+            "time_trunc": time_trunc,
+        }
+
+        for attempt in range(5):
+            try:
+                r = requests.get(base_url, headers=headers, params=params)
+                r.raise_for_status()
+                data = r.json()
+
+                vals = data.get("indicator", {}).get("values", [])
+                if vals:
+                    df = pd.DataFrame(vals)
+                    col = data["indicator"].get("short_name", "value")
+                    df.rename(columns={"value": col}, inplace=True)
+                    df.to_csv(file_path, index=False)
+                else:
+                    # Si no hay datos, se deja sin archivo para permitir reintentos futuros.
+                    # (Si prefieres crear un marcador vacío, lo cambiamos explícitamente.)
+                    pass
+
+                break  # éxito
+            except Exception:
+                # Backoff simple: suficiente para rate limits puntuales.
+                time.sleep(1 * (attempt + 1))
+
+
+def download_temp(locations: dict, start_date: str, end_date: str) -> pd.DataFrame:
+    """
+    Descarga temperatura histórica de Open-Meteo para varias ciudades y calcula una serie ponderada.
+
+    Args:
+        locations: Dict {ciudad: {lat, lon, weight}} con pesos que sumen 1 (recomendado).
+        start_date: Fecha inicio (YYYY-MM-DD).
+        end_date: Fecha fin (YYYY-MM-DD).
+
+    Returns:
+        DataFrame con:
+        - `temp_<Ciudad>` para cada ciudad
+        - `temp_peninsular` como suma ponderada
+        Índice horario en Europe/Madrid.
+    """
+    cache_session = requests_cache.CachedSession(".cache", expire_after=-1)
+    retry_session = retry(cache_session, retries=5, backoff_factor=0.2)
+    openmeteo = openmeteo_requests.Client(session=retry_session)
+
+    url = "https://archive-api.open-meteo.com/v1/archive"
+
+    lats = [v["lat"] for v in locations.values()]
+    lons = [v["lon"] for v in locations.values()]
+    cities = list(locations.keys())
+
+    print("Iniciando descarga de datos meteorológicos...")
+
+    params = {
+        "latitude": lats,
+        "longitude": lons,
+        "start_date": start_date,
+        "end_date": end_date,
+        "hourly": "temperature_2m",
+        "timezone": "Europe/Madrid",
+    }
+
+    responses = openmeteo.weather_api(url, params=params)
+    df_final = pd.DataFrame()
+
+    for i, response in enumerate(responses):
+        city_name = cities[i]
+
+        hourly = response.Hourly()
+        vals = hourly.Variables(0).ValuesAsNumpy()
+
+        dates = pd.date_range(
+            start=pd.to_datetime(hourly.Time(), unit="s", utc=True),
+            end=pd.to_datetime(hourly.TimeEnd(), unit="s", utc=True),
+            freq=pd.Timedelta(seconds=hourly.Interval()),
+            inclusive="left",
+        )
+
+        # Se convierte explícitamente a Europe/Madrid para alinear con la demanda.
+        dates = dates.tz_convert("Europe/Madrid")
+
+        df_city = pd.DataFrame({"datetime": dates, f"temp_{city_name}": vals}).set_index("datetime")
+
+        if df_final.empty:
+            df_final = df_city
+        else:
+            df_final = df_final.join(df_city, how="outer")
+
+    # Serie ponderada: útil para una exógena “peninsular” compacta.
+    print("Calculando temperatura ponderada...")
+    df_final["temp_peninsular"] = 0
+    for city in cities:
+        w = locations[city]["weight"]
+        df_final["temp_peninsular"] += df_final[f"temp_{city}"] * w
+
+    print(f"Descarga meteo completada. Filas: {len(df_final)}")
+    return df_final

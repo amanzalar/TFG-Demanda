@@ -1,0 +1,18 @@
+{
+    "model_name": "EnbPI_O5b_conf083",
+    "family": "EnbPI",
+    "type": "Intervalo (MAPIE enbpi + BlockBootstrap)",
+    "test_year": 2024,
+    "target": "demanda",
+    "confidence": 0.83,
+    "alpha": 0.17000000000000004,
+    "mae": 915.888323751896,
+    "rmse": 1163.220246995322,
+    "target_coverage": 0.83,
+    "real_coverage": 0.8022315837413184,
+    "average_width": 3008.022356295558,
+    "winkler_score": 4394.187549573541,
+    "n_blocks": 9,
+    "n_resamplings": 30,
+    "overlapping": true
+}

@@ -1,0 +1,23 @@
+{
+    "model_name": "LGBM_q_O3b",
+    "family": "Quantile",
+    "type": "Intervalo (LGBM Quantile, sin Conformal)",
+    "cal_year": 2023,
+    "test_year": 2024,
+    "train_end_year": 2022,
+    "target": "demanda",
+    "confidence": 0.8,
+    "alpha": 0.19999999999999996,
+    "mae": 1290.143648882132,
+    "rmse": 1717.241817165381,
+    "target_coverage": 0.8,
+    "real_coverage": 0.6402550091074681,
+    "average_width": 3347.3300886540846,
+    "winkler_score": 6407.61084353001,
+    "q_factor": null,
+    "skew": -0.128331492971348,
+    "kurtosis": 2.5096803563590324,
+    "q_low": 0.09999999999999998,
+    "q_med": 0.5,
+    "q_high": 0.9
+}
